@@ -98,6 +98,7 @@ body::before{
   font-family:'Share Tech Mono',monospace;font-weight:400;
   border-bottom:1px solid rgba(93,242,255,.15);padding-bottom:10px}
 .hint{font-size:12.5px;line-height:1.6;color:#7fb6d8;margin:0 0 16px}
+.hint b{color:var(--cyan);font-weight:700}
 
 /* ================= Tasks ================= */
 .task{padding:12px 14px;margin-bottom:10px;border:1px solid rgba(93,242,255,.15);background:rgba(8,18,36,.6);
@@ -200,15 +201,46 @@ body.locked .endday{display:none}
 .skill{padding:12px 14px;margin-bottom:9px;border:1px solid rgba(93,242,255,.14);
   background:rgba(8,18,36,.6);transition:.2s}
 .skill.owned{border-color:rgba(56,255,176,.5);background:rgba(8,32,28,.5);box-shadow:inset 0 0 22px rgba(56,255,176,.08)}
+.skill.training{border-color:rgba(93,242,255,.45);background:rgba(8,22,44,.72);box-shadow:inset 0 0 26px rgba(93,242,255,.07)}
 .skill.locked{opacity:.55}
 .skill-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .skill-name{font-size:12px;font-weight:700;letter-spacing:2.5px;color:#d6f4ff}
 .skill.owned .skill-name{color:var(--good)}
+.skill.training .skill-name{color:var(--cyan)}
 .skill-cost{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan);white-space:nowrap}
 .skill.owned .skill-cost{color:var(--good)}
+.skill-meta{font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:1.2px;color:#6fa8c9;margin-top:6px;line-height:1.6}
 .skill-desc{font-size:12.5px;color:#8fb6cc;line-height:1.5;margin-top:6px}
 .skill-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .skill-req{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:#5b8ba6;letter-spacing:1px;line-height:1.5}
+
+.skill-weeks{display:flex;justify-content:space-between;gap:10px;margin-top:12px;
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1.6px;color:#7fb6d8}
+.skill-weeks b{color:var(--cyan);font-weight:400}
+.skill-chart{display:block;width:100%;height:46px;margin:8px 0 4px}
+.skill-checks{margin-top:8px;border-top:1px dashed rgba(93,242,255,.12);padding-top:6px}
+.skill-check{display:flex;align-items:flex-start;gap:9px;padding:7px 0;cursor:pointer;
+  font-size:12.5px;color:#a8cde0;line-height:1.4;border-bottom:1px dashed rgba(93,242,255,.08)}
+.skill-check:last-child{border-bottom:0}
+.skill-check input{appearance:none;-webkit-appearance:none;width:16px;height:16px;flex:0 0 auto;margin:1px 0 0;
+  border:1px solid rgba(93,242,255,.4);background:rgba(93,242,255,.06);cursor:pointer;position:relative;border-radius:0}
+.skill-check input:checked{background:rgba(56,255,176,.18);border-color:var(--good);box-shadow:0 0 12px rgba(56,255,176,.4)}
+.skill-check input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:var(--good);font-size:12px;line-height:1;font-family:'Share Tech Mono',monospace}
+.skill-check.done span{color:var(--good);text-decoration:line-through;text-decoration-color:rgba(56,255,176,.4)}
+
+/* -------- overall skill mastery chart -------- */
+.skill-overall{display:block;width:100%;height:200px}
+.skill-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:1.6px;color:#8fc4dd}
+.skill-legend span{display:inline-flex;align-items:center;gap:6px}
+.skill-legend i{display:inline-block;width:9px;height:9px;flex:0 0 auto}
+.skill-legend i.dot{border-radius:99px}
+.skill-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.skill-summary div{padding:9px;text-align:center;border:1px solid rgba(93,242,255,.16);background:rgba(8,18,36,.6)}
+.skill-summary span{display:block;font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:1.4px;color:#6fa8c9;margin-bottom:4px}
+.skill-summary b{font-family:'Share Tech Mono',monospace;font-size:15px;font-weight:400;color:var(--cyan);text-shadow:0 0 12px rgba(93,242,255,.5)}
+@media(max-width:520px){ .skill-summary{grid-template-columns:1fr 1fr} }
 
 /* ================= LESSON ================= */
 .lesson-cat{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:#ffd166}
@@ -347,6 +379,7 @@ body.penalty-active{overflow:hidden}
   .dock-item{ min-height:52px; padding:8px 4px; letter-spacing:1.5px; font-size:9px; gap:4px; }
   .dock-item svg{ width:18px; height:18px; }
   .pz-inner h1{ letter-spacing:5px; }
+  .skill-overall{ height:170px; }
 }
 @media (max-width:400px){
   .stats{ grid-template-columns:repeat(3,1fr); }
@@ -414,16 +447,35 @@ body.penalty-active{overflow:hidden}
   <div class="view" id="view-path">
     <div class="panel">
       <h2>[ ASCENSION PATH ]</h2>
-      <p class="hint">Climb from E-Rank to S-Rank. Each tier demands level, cleared quests, and unlocked skills. Ranks are earned, never given.</p>
+      <p class="hint">Climb from E-Rank to S-Rank. Each tier demands level, cleared quests, and mastered skills. Ranks are earned, never given.</p>
       <div id="pathList"></div>
     </div>
   </div>
 
   <div class="view" id="view-skills">
+
+    <div class="panel" style="margin-bottom:var(--gap)">
+      <h2>[ SKILL TRAINING — MASTERY CHART ]</h2>
+      <p class="hint">A training day only counts toward a skill when the <b>Daily Quest is completed at 100%</b>. Bar height = quest completion · cyan dot = at least one skill logged that day.</p>
+      <canvas id="skillOverallChart" class="skill-overall"></canvas>
+      <div class="skill-legend">
+        <span><i style="background:#38ffb0"></i>QUEST 100%</span>
+        <span><i style="background:rgba(93,242,255,.55)"></i>IN PROGRESS</span>
+        <span><i style="background:rgba(255,77,109,.75)"></i>FAILED</span>
+        <span><i style="background:rgba(93,242,255,.12)"></i>NO DATA</span>
+        <span><i class="dot" style="background:#5df2ff"></i>SKILL LOGGED</span>
+      </div>
+      <div class="skill-summary">
+        <div><span>MASTERED</span><b id="skMastered">0</b></div>
+        <div><span>IN TRAINING</span><b id="skTraining">0</b></div>
+        <div><span>DAYS AT 100%</span><b id="skDays100">0</b></div>
+      </div>
+    </div>
+
     <div class="two-col">
       <div class="panel">
         <h2>[ SKILL TREE ]</h2>
-        <p class="hint">Spend Stat Points to permanently unlock a skill. Prerequisites must be unlocked first. Earn SP from daily quests and lessons.</p>
+        <p class="hint">Every skill demands a level before it can be unlocked with Stat Points. Once unlocked it enters TRAINING: a day only counts if the <b>Daily Quest reaches 100%</b>. Complete its checklist and finish the required full weeks to master it.</p>
         <div id="skillTree"></div>
       </div>
       <div class="panel">
@@ -493,12 +545,17 @@ body.penalty-active{overflow:hidden}
    1. DEFINITIONS
    ===================================================================== */
 const TASKS = [
-  { id:'pushups',  name:'PUSH-UPS',   target:100, unit:'reps', type:'count', steps:[5,10,25] },
-  { id:'situps',   name:'SIT-UPS',    target:100, unit:'reps', type:'count', steps:[5,10,25] },
-  { id:'squats',   name:'SQUATS',     target:100, unit:'reps', type:'count', steps:[5,10,25] },
-  { id:'run',      name:'RUNNING',    target:10,  unit:'km',   type:'count', steps:[1,2,5]   },
-  { id:'meditate', name:'MEDITATION', target:600, unit:'',     type:'timer', duration:600    },
-  { id:'plank',    name:'PLANK HOLD', target:180, unit:'',     type:'timer', duration:180    }
+  { id:'pushups',  name:'PUSH-UPS',          target:100,  unit:'reps',    type:'count', steps:[5,10,25] },
+  { id:'situps',   name:'SIT-UPS',           target:100,  unit:'reps',    type:'count', steps:[5,10,25] },
+  { id:'squats',   name:'SQUATS',            target:100,  unit:'reps',    type:'count', steps:[5,10,25] },
+  { id:'run',      name:'RUNNING',           target:10,   unit:'km',      type:'count', steps:[1,2,5]   },
+  { id:'meditate', name:'MEDITATION',        target:600,  unit:'',        type:'timer', duration:600    },
+  { id:'plank',    name:'PLANK HOLD',        target:180,  unit:'',        type:'timer', duration:180    },
+  { id:'spirit',   name:'SPIRITUAL SITS',    target:5,    unit:'sits',    type:'count', steps:[1,2]     },
+  { id:'vids',     name:'VALUABLE VIDEOS',   target:2,    unit:'vids',    type:'count', steps:[1]       },
+  { id:'learn',    name:'LEARN NEW SKILL',   target:900,  unit:'',        type:'timer', duration:900    },
+  { id:'selfcare', name:'SELF CARE',         target:1,    unit:'session', type:'count', steps:[1]       },
+  { id:'work',     name:'WORKING TIME',      target:1800, unit:'',        type:'timer', duration:1800   }
 ];
 
 const PUNISHMENTS = [
@@ -512,30 +569,55 @@ const PUNISHMENTS = [
 ];
 
 const RANKS = [
-  { id:'E', name:'E-RANK HUNTER',  lvl:1,  days:0,  skills:0  },
-  { id:'D', name:'D-RANK HUNTER',  lvl:3,  days:2,  skills:1  },
-  { id:'C', name:'C-RANK HUNTER',  lvl:6,  days:5,  skills:3  },
-  { id:'B', name:'B-RANK HUNTER',  lvl:11, days:10, skills:5  },
-  { id:'A', name:'A-RANK HUNTER',  lvl:20, days:20, skills:8  },
-  { id:'S', name:'S-RANK MONARCH', lvl:35, days:40, skills:12 }
+  { id:'E', name:'E-RANK HUNTER',  lvl:1,  days:0,  skills:0 },
+  { id:'D', name:'D-RANK HUNTER',  lvl:3,  days:2,  skills:1 },
+  { id:'C', name:'C-RANK HUNTER',  lvl:6,  days:5,  skills:2 },
+  { id:'B', name:'B-RANK HUNTER',  lvl:11, days:10, skills:4 },
+  { id:'A', name:'A-RANK HUNTER',  lvl:20, days:20, skills:6 },
+  { id:'S', name:'S-RANK MONARCH', lvl:35, days:40, skills:9 }
 ];
 
+/* --- SKILLS: lvl = minimum level, cost = SP, weeks = full training weeks --- */
 const SKILLS = [
-  { id:'wm',  cat:'MIND',       name:'WORKING MEMORY',       cost:2, req:[],           desc:'Expand short-term retention. Reduce mental fatigue under load.' },
-  { id:'pr',  cat:'MIND',       name:'PATTERN RECOGNITION',  cost:3, req:['wm'],       desc:'Spot structure inside noise. Frame problems faster.' },
-  { id:'mm',  cat:'MIND',       name:'MENTAL MATH',          cost:3, req:['wm'],       desc:'Compute under pressure. Sharpen quantitative intuition.' },
-  { id:'ld',  cat:'MIND',       name:'LOGICAL DEDUCTION',    cost:4, req:['pr'],       desc:'Chain premises without error. Detect invalid argument structure.' },
+  { id:'wm',  cat:'MIND',       name:'WORKING MEMORY',       cost:2, lvl:1, weeks:1, req:[],
+    desc:'Expand short-term retention. Reduce mental fatigue under load.',
+    tasks:['Memorize a 7-digit sequence','Recall that sequence in reverse','Hold two thoughts at once for 2 minutes'] },
+  { id:'pr',  cat:'MIND',       name:'PATTERN RECOGNITION',  cost:3, lvl:3, weeks:1, req:['wm'],
+    desc:'Spot structure inside noise. Frame problems faster.',
+    tasks:['Find 3 patterns in a data set','Predict a sequence before it resolves','Explain one pattern in plain words'] },
+  { id:'mm',  cat:'MIND',       name:'MENTAL MATH',          cost:3, lvl:3, weeks:1, req:['wm'],
+    desc:'Compute under pressure. Sharpen quantitative intuition.',
+    tasks:['20 two-digit additions in your head','10 percentage estimates without a calculator','Calculate a tip in your head'] },
+  { id:'ld',  cat:'MIND',       name:'LOGICAL DEDUCTION',    cost:4, lvl:6, weeks:2, req:['pr'],
+    desc:'Chain premises without error. Detect invalid argument structure.',
+    tasks:['Solve 5 syllogisms','Spot 3 invalid arguments in real life','Write a valid chain of 4 premises'] },
 
-  { id:'cba', cat:'PSYCHE',     name:'BIAS AWARENESS',       cost:2, req:[],           desc:'Catch cognitive distortion in real time, before it acts.' },
-  { id:'er',  cat:'PSYCHE',     name:'EMOTIONAL REGULATION', cost:3, req:['cba'],      desc:'Delay reaction. Choose your response instead of your reflex.' },
-  { id:'per', cat:'PSYCHE',     name:'INFLUENCE READING',    cost:4, req:['cba'],      desc:'Recognize persuasion tactics the moment they are applied to you.' },
-  { id:'hab', cat:'PSYCHE',     name:'HABIT ARCHITECTURE',   cost:4, req:['er'],       desc:'Design systems that make good behavior the path of least resistance.' },
+  { id:'cba', cat:'PSYCHE',     name:'BIAS AWARENESS',       cost:2, lvl:1, weeks:1, req:[],
+    desc:'Catch cognitive distortion in real time, before it acts.',
+    tasks:['Name one bias you used today','Catch an anchor before it moves you','Log one loss-aversion moment'] },
+  { id:'er',  cat:'PSYCHE',     name:'EMOTIONAL REGULATION', cost:3, lvl:4, weeks:2, req:['cba'],
+    desc:'Delay reaction. Choose your response instead of your reflex.',
+    tasks:['Pause 3 seconds before reacting (5 times)','Name the emotion out loud before acting','Breathe 4-7-8 once under stress'] },
+  { id:'per', cat:'PSYCHE',     name:'INFLUENCE READING',    cost:4, lvl:6, weeks:2, req:['cba'],
+    desc:'Recognize persuasion tactics the moment they are applied to you.',
+    tasks:['Identify one scarcity tactic','Identify one social-proof tactic','Refuse one persuasion attempt'] },
+  { id:'hab', cat:'PSYCHE',     name:'HABIT ARCHITECTURE',   cost:4, lvl:9, weeks:2, req:['er'],
+    desc:'Design systems that make good behavior the path of least resistance.',
+    tasks:['Design one cue-routine-reward loop','Remove one friction point','Add one friction point to a bad habit'] },
 
-  { id:'ib',  cat:'BODY',       name:'IRON BODY',            cost:3, req:[],           desc:'Raise pain tolerance baseline. Hold longer before failure.' },
-  { id:'rec', cat:'BODY',       name:'FAST RECOVERY',        cost:3, req:['ib'],       desc:'Shorter between-set recovery. Return to baseline faster.' },
+  { id:'ib',  cat:'BODY',       name:'IRON BODY',            cost:3, lvl:2, weeks:1, req:[],
+    desc:'Raise pain tolerance baseline. Hold longer before failure.',
+    tasks:['Hold a wall sit 30s past comfort','Finish a set after the first "stop" thought','Breathe through a cold finish'] },
+  { id:'rec', cat:'BODY',       name:'FAST RECOVERY',        cost:3, lvl:5, weeks:2, req:['ib'],
+    desc:'Shorter between-set recovery. Return to baseline faster.',
+    tasks:['Cut rest by 15s for one full session','Do 5 minutes of active recovery','Sleep 7+ hours for 3 days'] },
 
-  { id:'mf',  cat:'DISCIPLINE', name:'MONK MODE',            cost:4, req:[],           desc:'Sustained focus without stimulation. Boredom immunity.' },
-  { id:'ss',  cat:'DISCIPLINE', name:'SHADOW STEP',          cost:6, req:['mf'],       desc:'Move before hesitation. Act on intent, not on mood.' }
+  { id:'mf',  cat:'DISCIPLINE', name:'MONK MODE',            cost:4, lvl:4, weeks:1, req:[],
+    desc:'Sustained focus without stimulation. Boredom immunity.',
+    tasks:['25 minutes with zero stimulation','Sit in silence for 5 minutes','Finish a task without checking your phone'] },
+  { id:'ss',  cat:'DISCIPLINE', name:'SHADOW STEP',          cost:6, lvl:8, weeks:2, req:['mf'],
+    desc:'Move before hesitation. Act on intent, not on mood.',
+    tasks:['Act within 3 seconds of intent (5 times)','Do the hard thing first, 3 days running','No self-negotiation for one full day'] }
 ];
 
 const LESSONS = [
@@ -621,7 +703,7 @@ const LESSONS = [
     a:['Its size','Its edge — knowing where your judgment stops being calibrated','Its reputation','Its contents'], correct:1 }
 ];
 
-const KEY = 'sl_system_v4';
+const KEY = 'sl_system_v6';
 const EPS = 1e-9;
 const MAX_QUEUE = 3;
 const $ = s => document.querySelector(s);
@@ -634,6 +716,11 @@ function dateKey(d = new Date()){
   const m = String(d.getMonth() + 1).padStart(2,'0');
   const dd = String(d.getDate()).padStart(2,'0');
   return `${y}-${m}-${dd}`;
+}
+function addDays(key, n){
+  const d = new Date(key + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return dateKey(d);
 }
 const fmt = sec => {
   sec = Math.max(0, Math.floor(sec));
@@ -652,7 +739,7 @@ function freshState(){
   const s = {
     date: dateKey(), tasks:{}, timers:{}, history:{},
     level:1, statPoints:0, penalties:0, streak:0, finalized:false,
-    penaltyQueue: [], learnedLessons: [], unlockedSkills: [],
+    penaltyQueue: [], learnedLessons: [], unlockedSkills: [], skillProgress: {},
     lessonTried: [], lessonTriedFor: null
   };
   TASKS.forEach(t => {
@@ -714,6 +801,32 @@ function normalizeState(s){
   s.lessonTried = Array.isArray(s.lessonTried)
     ? s.lessonTried.filter(n => Number.isInteger(n) && n >= 0 && n < 4) : [];
   if(typeof s.lessonTriedFor !== 'string') s.lessonTriedFor = null;
+
+  /* ---- skill training progress ---- */
+  s.skillProgress = (s.skillProgress && typeof s.skillProgress === 'object') ? s.skillProgress : {};
+  SKILLS.forEach(sk => {
+    const p = s.skillProgress[sk.id];
+    if(!p || typeof p !== 'object' || s.unlockedSkills.includes(sk.id)){
+      delete s.skillProgress[sk.id];
+      return;
+    }
+    if(typeof p.start !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.start)) p.start = dateKey();
+    if(typeof p.weekStart !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.weekStart)) p.weekStart = p.start;
+
+    const wd = (p.weekDays && typeof p.weekDays === 'object') ? p.weekDays : {};
+    const clean = {};
+    Object.keys(wd).forEach(k => {
+      if(/^\d{4}-\d{2}-\d{2}$/.test(k) && wd[k]) clean[k] = true;
+    });
+    p.weekDays = clean;
+
+    p.weeksDone = Number.isFinite(p.weeksDone) ? Math.max(0, Math.floor(p.weeksDone)) : 0;
+
+    const cl = Array.isArray(p.checklist) ? p.checklist.map(Boolean) : [];
+    while(cl.length < sk.tasks.length) cl.push(false);
+    p.checklist = cl.slice(0, sk.tasks.length);
+  });
+
   return s;
 }
 
@@ -759,6 +872,18 @@ function freezeTimers(){
 }
 function clearedDays(){ return Object.values(state.history).filter(h => h && h.done).length; }
 
+/* --- did a given day hit 100%? (today = live) --- */
+function dayCleared(key){
+  if(key === state.date) return state.finalized || allComplete();
+  const h = state.history[key];
+  return !!(h && h.done);
+}
+function dayPctOf(key){
+  if(key === state.date) return overallPct();
+  const h = state.history[key];
+  return h ? h.pct : null;
+}
+
 /* =====================================================================
    5. RANKS / PATH
    ===================================================================== */
@@ -801,12 +926,291 @@ function renderPath(){
 }
 
 /* =====================================================================
-   6. SKILLS
+   6. SKILL TRAINING ENGINE
    ===================================================================== */
+/* a day is only "valid" for a skill when the daily quest hit 100% that day */
+function validSkillDays(prog){
+  let n = 0;
+  for(let i = 0; i < 7; i++){
+    const k = addDays(prog.weekStart, i);
+    if(prog.weekDays[k] && dayCleared(k)) n++;
+  }
+  return n;
+}
+function syncSkillWeek(id){
+  const sk = SKILLS.find(s => s.id === id);
+  const p  = state.skillProgress[id];
+  if(!sk || !p) return;
+  const today = dateKey();
+  let guard = 0;
+
+  while(guard++ < 400){
+    const weekEnd = addDays(p.weekStart, 6);
+    if(weekEnd >= today) break;                 // week still running
+    let full = true;
+    for(let i = 0; i < 7; i++){
+      const k = addDays(p.weekStart, i);
+      if(!(p.weekDays[k] && dayCleared(k))){ full = false; break; }
+    }
+    if(full){
+      p.weeksDone++;
+      p.weekStart = addDays(p.weekStart, 7);
+      p.weekDays = {};
+    }else{
+      // a day was missed or not completed at 100% — week restarts, completed weeks kept
+      p.weekStart = today;
+      p.weekDays = {};
+      break;
+    }
+  }
+
+  // keep only days inside the current week
+  const keep = {};
+  for(let i = 0; i < 7; i++){
+    const k = addDays(p.weekStart, i);
+    if(p.weekDays[k]) keep[k] = true;
+  }
+  p.weekDays = keep;
+}
+function syncAllSkills(){
+  Object.keys(state.skillProgress).forEach(syncSkillWeek);
+}
+function tryMasterSkill(id){
+  const sk = SKILLS.find(s => s.id === id);
+  const p  = state.skillProgress[id];
+  if(!sk || !p) return false;
+  if(p.weeksDone >= sk.weeks && p.checklist.every(Boolean)){
+    if(!state.unlockedSkills.includes(id)) state.unlockedSkills.push(id);
+    delete state.skillProgress[id];
+    showToast('SKILL MASTERED — ' + sk.name);
+    return true;
+  }
+  return false;
+}
+function unlockSkill(id){
+  const sk = SKILLS.find(s => s.id === id);
+  if(!sk) return;
+  if(state.unlockedSkills.includes(id) || state.skillProgress[id]) return;
+  if(state.level < sk.lvl) return;
+  if(!sk.req.every(r => state.unlockedSkills.includes(r))) return;
+  if(state.statPoints < sk.cost) return;
+  state.statPoints -= sk.cost;
+  state.skillProgress[id] = {
+    start: dateKey(),
+    weekStart: dateKey(),
+    weekDays: {},
+    weeksDone: 0,
+    checklist: sk.tasks.map(() => false)
+  };
+  save(); render();
+  showToast('TRAINING STARTED — ' + sk.name);
+}
+/* manual log — only allowed when the daily quest is at 100% */
+function logSkillPractice(id){
+  const p = state.skillProgress[id];
+  if(!p) return;
+  const today = dateKey();
+  if(!dayCleared(today)){ showToast('QUEST MUST BE 100% TO LOG'); return; }
+  if(p.weekDays[today]) return;
+  p.weekDays[today] = true;
+  syncSkillWeek(id);
+  tryMasterSkill(id);
+  save(); render();
+  if(state.skillProgress[id]) showToast('PRACTICE LOGGED');
+}
+/* automatic log — fired when the daily quest is settled at 100% */
+function autoLogSkillsFor(key){
+  let any = false;
+  Object.keys(state.skillProgress).forEach(id => {
+    const p = state.skillProgress[id];
+    if(!p) return;
+    if(key < p.weekStart) return;   // already outside the live training window
+    p.weekDays[key] = true;
+    any = true;
+  });
+  if(any){
+    syncAllSkills();
+    Object.keys(state.skillProgress).slice().forEach(id => tryMasterSkill(id));
+  }
+}
+function toggleSkillCheck(id, idx){
+  const p = state.skillProgress[id];
+  if(!p) return;
+  if(idx < 0 || idx >= p.checklist.length) return;
+  p.checklist[idx] = !p.checklist[idx];
+  tryMasterSkill(id);
+  save(); render();
+}
+
+/* ---------- per-skill chart ---------- */
+function drawSkillChart(canvas, sk, prog){
+  if(!canvas || !prog) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth || 240;
+  const h = 46;
+  canvas.width  = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const total = Math.max(7, sk.weeks * 7);
+  const gap = 3;
+  const bw = Math.max(3, (w - gap * (total - 1)) / total);
+  const baseY = h - 8;
+  const maxH  = h - 14;
+  const today = dateKey();
+
+  for(let i = 0; i < total; i++){
+    const wk  = Math.floor(i / 7);
+    const day = i % 7;
+    const dateForDay = addDays(prog.weekStart, day);
+
+    const logged  = !!prog.weekDays[dateForDay];
+    const cleared = dayCleared(dateForDay);
+
+    let kind;
+    if(wk < prog.weeksDone)                 kind = 'done';
+    else if(wk === prog.weeksDone){
+      if(logged && cleared)                 kind = 'done';
+      else if(dateForDay < today)           kind = 'missed';
+      else if(dateForDay === today)         kind = 'pending';
+      else                                  kind = 'future';
+    }
+    else                                    kind = 'future';
+
+    let col, hgt;
+    if(kind === 'done'){ col = '#38ffb0'; hgt = maxH; }
+    else if(kind === 'missed'){ col = 'rgba(255,77,109,.6)'; hgt = maxH * 0.35; }
+    else if(kind === 'pending'){ col = 'rgba(93,242,255,.30)'; hgt = maxH * 0.55; }
+    else { col = 'rgba(93,242,255,.10)'; hgt = maxH * 0.22; }
+
+    const x = i * (bw + gap);
+    ctx.fillStyle = col;
+    if(kind === 'done'){ ctx.shadowColor = 'rgba(56,255,176,.8)'; ctx.shadowBlur = 8; }
+    ctx.fillRect(x, baseY - hgt, bw, hgt);
+    ctx.shadowBlur = 0;
+  }
+
+  ctx.strokeStyle = 'rgba(93,242,255,.20)';
+  ctx.beginPath();
+  ctx.moveTo(0, baseY + 0.5);
+  ctx.lineTo(w, baseY + 0.5);
+  ctx.stroke();
+}
+
+/* ---------- global skill mastery chart (28 days) ---------- */
+function skillsLoggedOn(key){
+  let n = 0;
+  Object.keys(state.skillProgress).forEach(id => {
+    const p = state.skillProgress[id];
+    if(p && p.weekDays[key]) n++;
+  });
+  return n;
+}
+function drawSkillOverallChart(){
+  const c = document.getElementById('skillOverallChart');
+  if(!c) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth || 600;
+  const h = c.clientHeight || 200;
+  c.width  = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 34, padR = 14, padT = 24, padB = 26;
+  const cw = Math.max(20, w - padL - padR);
+  const ch = Math.max(20, h - padT - padB);
+
+  ctx.font = '10px "Share Tech Mono", monospace';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for(let v = 0; v <= 100; v += 25){
+    const y = padT + ch - (v / 100) * ch;
+    ctx.strokeStyle = v === 100 ? 'rgba(93,242,255,.28)' : 'rgba(93,242,255,.10)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash(v === 100 ? [4,4] : []);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(140,190,230,.55)';
+    ctx.fillText(v, padL - 8, y);
+  }
+
+  const N = 28;
+  const gap = 3;
+  const bw = Math.max(3, (cw - gap * (N - 1)) / N);
+  const today = dateKey();
+  let days100 = 0;
+
+  for(let i = 0; i < N; i++){
+    const d = new Date(); d.setDate(d.getDate() - (N - 1 - i));
+    const k = dateKey(d);
+
+    let pct = 0, kind = 'none';
+    if(k === state.date){
+      pct = overallPct();
+      kind = pct >= 100 ? 'done' : 'live';
+    }else{
+      const hh = state.history[k];
+      if(hh){ pct = hh.pct; kind = hh.done ? 'done' : 'failed'; }
+    }
+    if(kind === 'done') days100++;
+
+    const x  = padL + i * (bw + gap);
+    const bh = (Math.max(0, Math.min(100, pct)) / 100) * ch;
+    const y  = padT + ch - bh;
+
+    if(bh > 0.5){
+      let col;
+      if(kind === 'done')        col = '#38ffb0';
+      else if(kind === 'failed') col = 'rgba(255,77,109,.75)';
+      else                       col = 'rgba(93,242,255,.55)';  // live / in progress
+      ctx.fillStyle = col;
+      if(kind === 'done'){ ctx.shadowColor = 'rgba(56,255,176,.7)'; ctx.shadowBlur = 8; }
+      ctx.fillRect(x, y, bw, bh);
+      ctx.shadowBlur = 0;
+    }else{
+      ctx.fillStyle = kind === 'failed' ? 'rgba(255,77,109,.35)' : 'rgba(93,242,255,.12)';
+      ctx.fillRect(x, padT + ch - 3, bw, 3);
+    }
+
+    // marker: at least one skill logged that day
+    if(skillsLoggedOn(k) > 0){
+      const cx = x + bw / 2;
+      const cy = Math.max(padT + 5, y - 9);
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(3.2, Math.max(1.6, bw / 2)), 0, Math.PI * 2);
+      ctx.fillStyle = '#5df2ff';
+      ctx.shadowColor = 'rgba(93,242,255,.9)'; ctx.shadowBlur = 8;
+      ctx.fill(); ctx.shadowBlur = 0;
+    }
+
+    // labels
+    if(i === N - 1 || i % 7 === 0){
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '9px "Share Tech Mono", monospace';
+      ctx.fillStyle = (k === today) ? 'rgba(93,242,255,.95)' : 'rgba(140,190,230,.55)';
+      ctx.fillText(String(d.getDate()), x + bw / 2, padT + ch + 8);
+    }
+  }
+
+  // summary numbers
+  const sm = document.getElementById('skMastered');
+  const st = document.getElementById('skTraining');
+  const sd = document.getElementById('skDays100');
+  if(sm) sm.textContent = state.unlockedSkills.length;
+  if(st) st.textContent = Object.keys(state.skillProgress).length;
+  if(sd) sd.textContent = days100;
+}
+
+/* ---------- skill tree render ---------- */
 function renderSkills(){
   const wrap = $('#skillTree');
   if(!wrap) return;
+  syncAllSkills();
   wrap.innerHTML = '';
+
   const cats = ['MIND','PSYCHE','BODY','DISCIPLINE'];
   cats.forEach(cat => {
     const group = document.createElement('div');
@@ -814,53 +1218,121 @@ function renderSkills(){
     head.className = 'skill-cat';
     head.textContent = cat;
     group.appendChild(head);
-    SKILLS.filter(s => s.cat === cat).forEach(s => {
-      const owned = state.unlockedSkills.includes(s.id);
-      const reqMet = s.req.every(r => state.unlockedSkills.includes(r));
-      const canBuy = state.statPoints >= s.cost;
+
+    SKILLS.filter(s => s.cat === cat).forEach(sk => {
+      const owned  = state.unlockedSkills.includes(sk.id);
+      const prog   = state.skillProgress[sk.id];
+      const reqMet = sk.req.every(r => state.unlockedSkills.includes(r));
+      const lvlMet = state.level >= sk.lvl;
+
       const el = document.createElement('div');
-      el.className = 'skill' + (owned ? ' owned' : (reqMet ? '' : ' locked'));
+      el.className = 'skill' + (owned ? ' owned' : (prog ? ' training' : ((reqMet && lvlMet) ? '' : ' locked')));
+
+      const metaBits = [
+        `LV ${sk.lvl}${lvlMet ? ' ✓' : ''}`,
+        `${sk.weeks} WEEK${sk.weeks > 1 ? 'S' : ''}`,
+        `${sk.tasks.length} CHECKS`
+      ];
+      if(sk.req.length){
+        metaBits.push('REQ: ' + sk.req.map(r => (SKILLS.find(k => k.id === r) || {}).name || r).join(' + '));
+      }
+
+      let body = '';
+      if(prog){
+        const todayKey     = dateKey();
+        const loggedToday  = !!prog.weekDays[todayKey];
+        const clearedToday = dayCleared(todayKey);
+        const checksDone   = prog.checklist.filter(Boolean).length;
+        const weekNo       = Math.min(prog.weeksDone + 1, sk.weeks);
+        const vDays        = validSkillDays(prog);
+        body = `
+          <div class="skill-weeks">
+            <span>WEEK <b>${weekNo}</b>/${sk.weeks}</span>
+            <span>DAYS <b>${vDays}</b>/7</span>
+            <span>CHECKS <b>${checksDone}</b>/${sk.tasks.length}</span>
+            <span>${loggedToday ? '✓ LOGGED' : (clearedToday ? '○ READY' : '✕ QUEST <100%')}</span>
+          </div>
+          <canvas class="skill-chart" data-chart="${sk.id}"></canvas>
+          <div class="skill-checks">
+            ${sk.tasks.map((t, i) => `
+              <label class="skill-check${prog.checklist[i] ? ' done' : ''}">
+                <input type="checkbox" data-check="${sk.id}" data-idx="${i}"${prog.checklist[i] ? ' checked' : ''}>
+                <span>${esc(t)}</span>
+              </label>`).join('')}
+          </div>
+        `;
+      }
+
       let btn;
       if(owned){
-        btn = `<button type="button" class="btn good" disabled>ACQUIRED</button>`;
+        btn = `<button type="button" class="btn good" disabled>MASTERED</button>`;
+      }else if(prog){
+        const todayKey     = dateKey();
+        const loggedToday  = !!prog.weekDays[todayKey];
+        const clearedToday = dayCleared(todayKey);
+        if(loggedToday){
+          btn = `<button type="button" class="btn good" disabled>LOGGED TODAY</button>`;
+        }else if(!clearedToday){
+          btn = `<button type="button" class="btn ghost" disabled>QUEST MUST BE 100%</button>`;
+        }else{
+          btn = `<button type="button" class="btn" data-practice="${sk.id}">LOG TODAY</button>`;
+        }
+      }else if(!lvlMet){
+        btn = `<button type="button" class="btn ghost" disabled>NEED LEVEL ${sk.lvl}</button>`;
       }else if(!reqMet){
-        const missing = s.req.filter(r => !state.unlockedSkills.includes(r))
+        const missing = sk.req.filter(r => !state.unlockedSkills.includes(r))
           .map(r => (SKILLS.find(k => k.id === r) || {}).name || r).join(', ');
         btn = `<button type="button" class="btn ghost" disabled>REQUIRES ${esc(missing)}</button>`;
-      }else if(!canBuy){
-        btn = `<button type="button" class="btn ghost" disabled>NEED ${s.cost - state.statPoints} MORE SP</button>`;
+      }else if(state.statPoints < sk.cost){
+        btn = `<button type="button" class="btn ghost" disabled>NEED ${sk.cost - state.statPoints} MORE SP</button>`;
       }else{
-        btn = `<button type="button" class="btn" data-buy="${s.id}">UNLOCK</button>`;
+        btn = `<button type="button" class="btn" data-unlock="${sk.id}">UNLOCK · ${sk.cost} SP</button>`;
       }
+
+      let footNote;
+      if(prog){
+        if(prog.weeksDone >= sk.weeks) footNote = 'WEEKS COMPLETE — FINISH CHECKLIST';
+        else footNote = 'NEEDS 100% QUEST EACH DAY';
+      }else{
+        footNote = sk.req.length ? 'PREREQUISITE REQUIRED' : 'NO PREREQUISITE';
+      }
+
       el.innerHTML = `
         <div class="skill-head">
-          <div class="skill-name">${esc(s.name)}</div>
-          <div class="skill-cost">${owned ? 'OWNED' : s.cost + ' SP'}</div>
+          <div class="skill-name">${esc(sk.name)}</div>
+          <div class="skill-cost">${owned ? 'OWNED' : (prog ? 'TRAINING' : sk.cost + ' SP')}</div>
         </div>
-        <div class="skill-desc">${esc(s.desc)}</div>
+        <div class="skill-meta">${metaBits.map(esc).join(' · ')}</div>
+        <div class="skill-desc">${esc(sk.desc)}</div>
+        ${body}
         <div class="skill-foot">
-          <div class="skill-req">${s.req.length ? 'REQ: ' + s.req.map(r => (SKILLS.find(k=>k.id===r)||{}).name||r).join(' + ') : 'NO PREREQUISITE'}</div>
+          <div class="skill-req">${esc(footNote)}</div>
           ${btn}
         </div>
       `;
+
+      el.querySelectorAll('[data-check]').forEach(inp => {
+        inp.addEventListener('change', () => toggleSkillCheck(inp.dataset.check, Number(inp.dataset.idx)));
+      });
+      const ub = el.querySelector('[data-unlock]');
+      if(ub) ub.onclick = () => unlockSkill(ub.dataset.unlock);
+      const pb = el.querySelector('[data-practice]');
+      if(pb) pb.onclick = () => logSkillPractice(pb.dataset.practice);
+
       group.appendChild(el);
     });
     wrap.appendChild(group);
   });
-  wrap.querySelectorAll('[data-buy]').forEach(b => {
-    b.onclick = () => buySkill(b.dataset.buy);
+
+  requestAnimationFrame(() => {
+    wrap.querySelectorAll('[data-chart]').forEach(c => {
+      const id = c.dataset.chart;
+      const sk = SKILLS.find(s => s.id === id);
+      const prog = state.skillProgress[id];
+      if(sk && prog) drawSkillChart(c, sk, prog);
+    });
+    drawSkillOverallChart();
   });
-}
-function buySkill(id){
-  const s = SKILLS.find(k => k.id === id);
-  if(!s) return;
-  if(state.unlockedSkills.includes(s.id)) return;
-  if(!s.req.every(r => state.unlockedSkills.includes(r))) return;
-  if(state.statPoints < s.cost) return;
-  state.statPoints -= s.cost;
-  state.unlockedSkills.push(s.id);
-  save(); render();
-  showToast(`${s.name} ACQUIRED`);
 }
 
 /* =====================================================================
@@ -937,9 +1409,11 @@ function renderCodex(){
       list.appendChild(el);
     });
   }
+  const training = Object.keys(state.skillProgress).length;
   const rows = [
     ['LESSONS MASTERED', `${state.learnedLessons.length} / ${LESSONS.length}`],
-    ['SKILLS UNLOCKED',  `${state.unlockedSkills.length} / ${SKILLS.length}`],
+    ['SKILLS MASTERED',  `${state.unlockedSkills.length} / ${SKILLS.length}`],
+    ['SKILLS IN TRAINING', String(training)],
     ['QUESTS CLEARED',   String(clearedDays())],
     ['CURRENT STREAK',   `${state.streak} DAY${state.streak === 1 ? '' : 'S'}`],
     ['PENALTIES SERVED', String(state.penalties)],
@@ -1061,7 +1535,8 @@ function rollover(){
   if(!state.finalized){
     const pct = overallPct();
     settleDay(state.date, pct);
-    if(pct < 100) assignPenalty(state.penalties);
+    if(pct >= 100) autoLogSkillsFor(state.date);
+    else assignPenalty(state.penalties);
   }
   const d = new Date(state.date + 'T00:00:00');
   let guard = 0;
@@ -1074,6 +1549,7 @@ function rollover(){
   }
   resetTasks();
   state.date = today; state.finalized = false; _lastPct = -1;
+  syncAllSkills();
   save();
 }
 function finalize(){
@@ -1083,6 +1559,8 @@ function finalize(){
   const failed = pct < 100;
   settleDay(state.date, pct);
   state.finalized = true;
+  /* 100% quest → auto-log today for every skill in training */
+  if(pct >= 100) autoLogSkillsFor(state.date);
   let assigned = null, queued = 0;
   if(failed){ assigned = assignPenalty(state.penalties); queued = state.penaltyQueue.length; }
   save(); render();
@@ -1226,6 +1704,7 @@ function refreshVisuals(){
   renderCalendar();
   drawLineChart();
   drawDonut();
+  if(document.getElementById('skillOverallChart')) drawSkillOverallChart();
 }
 
 /* ---------- Calendar ---------- */
@@ -1404,6 +1883,7 @@ function showModal(type, pct, penalty, queued){
         <li>LEVEL UP → LV.${state.level}</li>
         <li>RANK ${RANKS[currentRankIdx()].id}</li>
         <li>STREAK: ${state.streak} DAY${state.streak === 1 ? '' : 'S'}</li>
+        <li>SKILL TRAINING DAY LOGGED</li>
       </ul>
       <div class="mrow"><button type="button" class="btn" id="mOk">ACCEPT REWARD</button></div>
     `;
@@ -1417,6 +1897,7 @@ function showModal(type, pct, penalty, queued){
       <ul class="rewards bad">
         <li>${esc(p.name)} — ${fmt(p.duration)}</li>
         ${queued > 1 ? `<li>+${queued - 1} MORE PENALTY PENDING</li>` : ''}
+        <li>SKILL TRAINING DAY NOT COUNTED</li>
       </ul>
       <p style="font-size:12px;color:#c9a0ab">You cannot start the next daily quest until the penalty is served.</p>
       <div class="mrow"><button type="button" class="btn danger" id="mOk">ENTER PENALTY ZONE</button></div>
@@ -1461,7 +1942,8 @@ function askEndDay(){
     <div class="mtag">⚠ WARNING ⚠</div>
     <h2>QUEST INCOMPLETE</h2>
     <p>You are at <b>${pct}%</b>. Ending the day now marks the quest as
-       <b>FAILED</b> and assigns a real, timed punishment you must endure.</p>
+       <b>FAILED</b>, assigns a real timed punishment, and <b>no skill training day
+       will be counted</b>.</p>
     <div class="mrow">
       <button type="button" class="btn ghost" id="mCancel">KEEP TRAINING</button>
       <button type="button" class="btn danger" id="mOk">ACCEPT PENALTY</button>
@@ -1497,6 +1979,7 @@ function tick(){
   if(++tickCount % 4 === 0){
     const before = state.date;
     rollover();
+    syncAllSkills();
     if(state.date !== before){ buildTasks(); render(); return; }
   }
   if(state.penaltyQueue.length){
@@ -1518,6 +2001,7 @@ function tick(){
   }
   if(completed){ save(); checkCompletion(); render(); return; }
   if(updateDynamic()) refreshVisuals();
+  if(activeView === 'skills' && tickCount % 4 === 0) drawSkillOverallChart();
 }
 
 /* =====================================================================
@@ -1578,10 +2062,15 @@ function init(){
     _rt = setTimeout(() => {
       syncDockSpace();
       refreshVisuals();
+      if(activeView === 'skills') renderSkills();
     }, 60);
   });
   window.addEventListener('orientationchange', () => {
-    setTimeout(() => { syncDockSpace(); refreshVisuals(); }, 200);
+    setTimeout(() => {
+      syncDockSpace();
+      refreshVisuals();
+      if(activeView === 'skills') renderSkills();
+    }, 200);
   });
   if(document.fonts && document.fonts.ready){
     document.fonts.ready.then(syncDockSpace);
